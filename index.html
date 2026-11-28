@@ -33,7 +33,7 @@
 <div class="veil" id="endVeil"><div class="modal"><div class="big">✨</div><h2>Beautifully sorted!</h2><div class="character-stage" id="completedCharacter"></div><p id="endText"></p><div class="modal-actions"><button class="primary" id="endContinue">Next drawer</button></div></div></div>
 <script>
 'use strict';
-const VERSION='2.0.5',REPO='Phoenix7377/Sorting-fever';
+const VERSION='2.0.6',REPO='Phoenix7377/Sorting-fever';
 const COLORS=[{n:'Pink',h:'#f18acb'},{n:'Blue',h:'#59bce9'},{n:'Purple',h:'#a77ae5'},{n:'Green',h:'#62d66c'},{n:'Orange',h:'#ff9851'},{n:'Red',h:'#e96a78'},{n:'Yellow',h:'#f2cb55'},{n:'Teal',h:'#35c9bd'}];
 const ROOMS=[
 {title:'Your Room Sorting',name:'Your Room',icon:'🛏️',threshold:0,reward:100,cats:[['Footwear','👟',['Sneakers','Boots','Flats','Sandals','High-tops','Loafers','Slippers','Clogs']],['Tops','👚',['Sweater','T-shirt','Blouse','Hoodie','Tank top','Jacket','Cardigan','Coat']],['Bottoms','👖',['Jeans','Trousers','Shorts','Leggings','Joggers','Skirt','Cargo pants','Chinos']],['Accessories','👜',['Handbag','Scarf','Cap','Necklace','Backpack','Belt','Sunglasses','Watch']]]},
@@ -56,6 +56,7 @@ function buildLevels(){$('levels').innerHTML=ROOMS.map((r,i)=>'<button class="le
 function enterRoom(i){if(!unlocked(i)){toast('Earn more points to unlock this room');return}room=i;drawer=1;roomStartTotal=total;newDrawer();buildLevels()}
 function makeItems(){let r=ROOMS[room];items=[];if(room===0){r.cats.forEach((cat,ci)=>{let names=cat[2].slice().sort(()=>Math.random()-.5).slice(0,4);let correct=COLORS.find(c=>c.n===targets[ci].n);let decoys=COLORS.filter(c=>!targets.some(t=>t.n===c.n)).sort(()=>Math.random()-.5).slice(0,3);let shades=[correct,...decoys].sort(()=>Math.random()-.5);names.forEach((name,j)=>{let color=COLORS.indexOf(shades[j]);items.push({id:ci+'-'+j,cat:ci,color:color,name:name,art:clothingArt(name,ci,color)})})});items.sort(()=>Math.random()-.5);return}r.cats.forEach((cat,ci)=>{COLORS.forEach((c,k)=>{let name=cat[2][(k+ci)%cat[2].length];items.push({id:ci+'-'+k,cat:ci,color:k,name:name,art:cat[1]})})});items.sort(()=>Math.random()-.5)}
 function clothingArt(name,cat,k){
+ if(name==='Belt')return '<svg viewBox="0 0 96 92" role="img" aria-label="Belt" style="width:58px;height:58px"><path d="M9 39 H87 V56 H9 Z" fill="'+COLORS[k].h+'" stroke="#fff" stroke-width="4"/><rect x="38" y="32" width="19" height="31" rx="3" fill="none" stroke="#fff" stroke-width="4"/><path d="M57 47 H78" stroke="#fff" stroke-width="3"/><circle cx="20" cy="47" r="2" fill="#fff"/></svg>';
  const shade=COLORS[k].h;
  if(name==='Sweater'||name==='Cardigan'){
   const buttons=name==='Cardigan'?'<path d="M48 27 V78" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="39" r="2" fill="#fff"/><circle cx="48" cy="51" r="2" fill="#fff"/><circle cx="48" cy="63" r="2" fill="#fff"/>':'<path d="M38 39 Q48 46 58 39" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
