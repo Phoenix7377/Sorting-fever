@@ -41,6 +41,7 @@ function render(){
  let r=ROOMS[room];
  $('shelves').innerHTML=r.cats.map((cat,ci)=>'<div class="shelf" data-shelf="'+ci+'">'+items.filter(x=>x.cat===ci).map(x=>'<button type="button" class="item '+(selected[ci]&&selected[ci].id===x.id?'selected':'')+'" data-id="'+x.id+'" draggable="'+(!selected[ci])+'" '+(selected[ci]?'disabled':'')+'><span class="art">'+x.art+'</span><span class="name">'+x.name+'</span><span class="swatch" style="background:'+COLORS[x.color].h+'" title="'+COLORS[x.color].n+'"></span></button>').join('')+'</div>').join('');
  $('slots').innerHTML=r.cats.map((cat,ci)=>{let x=selected[ci];return '<div class="slot '+(x?'filled':'')+'" data-slot="'+ci+'">'+(x?'<span class="slot-icon">'+x.art+'</span><small>'+x.name+' · '+COLORS[x.color].n+'</small>':'<small>Drop '+cat[0]+' here</small>')+'</div>'}).join('');
+ bindDragEvents();
  let n=Object.keys(selected).length;$('progressLabel').textContent='Drawer '+drawer+' · '+n+' / 4 pieces';$('progress').style.width=(n/4*100)+'%';
 }
 function itemFromId(id){return items.find(a=>a.id===id)}
