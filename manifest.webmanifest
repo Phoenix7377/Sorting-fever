@@ -2,13 +2,13 @@
   "id": "./",
   "name": "Sorting Fever",
   "short_name": "Sorting Fever",
-  "description": "A colorful, relaxing clothing-sorting game.",
+  "description": "A colorful, feel-good sorting arcade game.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5edff",
-  "theme_color": "#7951a5",
+  "background_color": "#f4eaff",
+  "theme_color": "#7654b5",
   "icons": [
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
